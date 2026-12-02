@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your listings · Farmly{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Your listings</h1>
+  <a class="button" href="/farmer/listings/new">New listing</a>
+</div>
+<div class="cards">
+  {% for listing in listings %}
+  <article class="panel">
+    <div class="heading">
+      <h2><a href="/farmer/listings/{{ listing.id }}">{{ listing.crop }}</a></h2>
+      <span class="status">{{ listing.status | capitalize }}</span>
+    </div>
+    <p>{{ listing.locality }} · {{ listing.total_kg }} kg · ₹{{ listing.price_paise | price }}/kg</p>
+    <p class="muted">Pickup starts {{ listing.pickup_start | local_time }} IST</p>
+  </article>
+  {% else %}
+  <p class="panel">Create a draft to start your first listing.</p>
+  {% endfor %}
+</div>
+{% endblock %}

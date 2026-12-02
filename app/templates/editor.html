@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Listing draft · Farmly{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="/farmer">← Your listings</a>
+<section class="panel">
+  <h1>Listing draft</h1>
+  {% if errors %}
+  <ul class="errors" role="alert">
+    {% for field, message in errors %}<li><strong>{{ field }}</strong> — {{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <form method="post" action="{{ action }}" class="fields">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <div class="pair">
+      <label>Crop <input name="crop" value="{{ values.get('crop', '') }}" maxlength="80" required></label>
+      <label>Locality <input name="locality" value="{{ values.get('locality', '') }}" maxlength="100" required></label>
+    </div>
+    <div class="pair">
+      <label>Quantity (kg) <input type="number" name="total_kg" value="{{ values.get('total_kg', '') }}" min="1" step="1" required></label>
+      <label>Price (₹/kg) <input type="number" name="price_rupees" value="{{ values.get('price_rupees', '') }}" min="0.01" step="0.01" required></label>
+    </div>
+    <div class="pair">
+      <label>Pickup starts (IST) <input type="datetime-local" name="pickup_start" value="{{ values.get('pickup_start', '') }}" required></label>
+      <label>Pickup ends (IST) <input type="datetime-local" name="pickup_end" value="{{ values.get('pickup_end', '') }}" required></label>
+    </div>
+    <label>Public notes (optional)
+      <textarea name="notes" maxlength="500" rows="3">{{ values.get('notes', '') }}</textarea>
+    </label>
+    <label>Private pickup instructions
+      <textarea name="pickup_instructions" maxlength="500" rows="3" required>{{ values.get('pickup_instructions', '') }}</textarea>
+    </label>
+    <button type="submit">Save and review</button>
+  </form>
+</section>
+{% endblock %}
