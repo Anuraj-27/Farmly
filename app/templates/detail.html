@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.crop }} · Farmly{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="/browse">← Browse listings</a>
+<article class="panel">
+  <h1>{{ listing.crop }}</h1>
+  {% include "listing_facts.html" %}
+</article>
+{% endblock %}

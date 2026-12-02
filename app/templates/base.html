@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Farmly{% endblock %}</title>
+  <link rel="stylesheet" href="/static/farmly.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="/">Farmly</a>
+      {% if user %}
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="secondary" type="submit">Sign out</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="{% block width %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

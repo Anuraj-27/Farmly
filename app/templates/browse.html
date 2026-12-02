@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Browse listings · Farmly{% endblock %}
+{% block content %}
+<h1>Browse listings</h1>
+<form class="panel filters" method="get" action="/browse">
+  <label>Crop <input name="crop" value="{{ crop }}" maxlength="80" placeholder="Tomatoes"></label>
+  <label>Locality <input name="locality" value="{{ locality }}" maxlength="100" placeholder="Your locality"></label>
+  <label>Pickup date (IST) <input type="date" name="pickup_date" value="{{ pickup_date or '' }}"></label>
+  <button type="submit">Filter</button>
+</form>
+<div class="cards">
+  {% for listing in listings %}
+  <article class="panel">
+    <h2><a href="/browse/{{ listing.id }}">{{ listing.crop }}</a></h2>
+    <p>{{ listing.locality }} · {{ listing.remaining_kg }} kg available</p>
+    <p><strong>₹{{ listing.price_paise | price }}/kg</strong></p>
+    <p class="muted">Pickup starts {{ listing.pickup_start | local_time }} IST</p>
+  </article>
+  {% else %}
+  <p class="panel">No active listings match these filters.</p>
+  {% endfor %}
+</div>
+{% endblock %}

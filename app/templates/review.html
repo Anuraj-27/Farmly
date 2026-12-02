@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.crop }} · Farmly{% endblock %}
+{% block width %}narrow{% endblock %}
+{% block content %}
+<a class="back" href="/farmer">← Your listings</a>
+<article class="panel">
+  <div class="heading">
+    <h1>{{ listing.crop }}</h1>
+    <span class="status">{{ listing.status | capitalize }}</span>
+  </div>
+  {% include "farmer_facts.html" %}
+  {% if listing.status == "draft" %}
+    <p>Review the price and pickup window before publishing. Publishing locks the listing details.</p>
+    <div class="actions">
+      <form method="post" action="/farmer/listings/{{ listing.id }}/publish">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button type="submit">Publish listing</button>
+      </form>
+      <a class="button secondary" href="/farmer/listings/{{ listing.id }}/edit">Edit draft</a>
+    </div>
+  {% elif listing.status == "published" %}
+    <form method="post" action="/farmer/listings/{{ listing.id }}/close">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      <button type="submit" class="secondary">Close listing</button>
+    </form>
+  {% endif %}
+</article>
+{% endblock %}

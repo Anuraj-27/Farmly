@@ -1,0 +1,8 @@
+<dl class="facts">
+  <dt>Locality</dt><dd>{{ listing.locality }}</dd>
+  <dt>Available</dt><dd>{{ listing.remaining_kg }} kg</dd>
+  <dt>Price</dt><dd>₹{{ listing.price_paise | price }}/kg</dd>
+  <dt>Pickup (IST)</dt><dd>{{ listing.pickup_start | local_time }} to {{ listing.pickup_end | local_time }}</dd>
+  {% if listing.notes %}<dt>Notes</dt><dd>{{ listing.notes }}</dd>{% endif %}
+  {% block private_facts %}{% endblock %}
+</dl>
